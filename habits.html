@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | HabitsFlow</title>
+</head>
+<body class="min-h-screen bg-gray-100">
+    <!-- <script>
+        const user = localStorage.getItem("currentUser");
+        if (!user) {
+        window.location.href = "index.html";
+    }
+    </script> -->
+    <header class="bg-blue-600 text-white p-4 flex justify-between">
+        <h1 id="welcome"></h1>
+        <button onclick="logout()" class="bg-red-500 px-4 py-1 rounded">Log Out</button>
+    </header>
+    <!-- Form new -->
+    <section class="p-4">
+        <form id="habitForm" class="flex wrap gap-2">
+            <input id="title" placeholder="New Habit" class="border p-2 rounded w-full">
+            <select id="priority" class="border p-2 rounded">
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+            </select>
+
+            <button class="bg-blue-600 text-white px-4 rounded">
+                Add
+            </button>
+        </form>
+    </section>
+
+    <!-- Columnas -->
+    <main class="grid grid-cols-3 gap-4 p-4 flex justify-between items-center">
+
+        <div class="rounded bg-gray-300">
+            <h2 class="font-bold py-2 text-center">Pending</h2>
+            <div id="pendingList" class="space-y-2"></div>
+        </div>
+
+        <div class="rounded bg-orange-300">
+            <h2 class="font-bold py-2 text-center">In process</h2>
+            <div id="progressList" class="space-y-2"></div>
+        </div>
+
+        <div class="rounded bg-green-300">
+            <h2 class="font-bold py-2 text-center">Complete</h2>
+            <div id="completedList" class="space-y-2"></div>
+        </div>
+
+    </main>
+
+    <script src="js/habits.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</body>
+</html>
