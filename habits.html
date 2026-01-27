@@ -25,34 +25,36 @@
                 <option value="medium">Medium</option>
                 <option value="high">High</option>
             </select>
+            <select id="frequency">
+                <option value="daily">Daily</option>
+                <option value="weekly">Weekly</option>
+            </select>
 
-            <button class="bg-blue-600 text-white px-4 rounded">
+            <button type="submit" class="bg-blue-600 text-white px-4 rounded">
                 Add
             </button>
         </form>
     </section>
-
+    <p class="ml-4" id="stats"></p>
     <!-- Columnas -->
     <main class="grid grid-cols-3 gap-4 p-4 flex justify-between items-center">
-
-        <div class="rounded bg-gray-300">
-            <h2 class="font-bold py-2 text-center">Pending</h2>
-            <div id="pendingList" class="space-y-2"></div>
+        
+        <div>
+            <h3>Pending</h3>
+            <div id="pendingList" class="min-h-[200px]"></div>
         </div>
-
-        <div class="rounded bg-orange-300">
-            <h2 class="font-bold py-2 text-center">In process</h2>
-            <div id="progressList" class="space-y-2"></div>
+        <div>
+            <h3>Progress</h3>
+            <div id="progressList" class="min-h-[200px]"></div>
         </div>
-
-        <div class="rounded bg-green-300">
-            <h2 class="font-bold py-2 text-center">Complete</h2>
-            <div id="completedList" class="space-y-2"></div>
+        <div>
+            <h3>Completed</h3>
+            <div id="completedList" class="min-h-[200px]"></div>
         </div>
-
+    </div>
     </main>
 
-    <script src="js/habits.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script type="module" src="js/habits.js"></script>
 </body>
 </html>

@@ -1,58 +1,30 @@
-//Usuarios simulados
-let users = [{
-    id: 1,
-    name: "Antony",
-    password: "123456"
-}, 
-{
-    id: 2,
-    name: "Faiber",
-    password: "abcdef"
-}];
+
+const users = [
+    { id: 1, name: "Antony", password: "123456" },
+    { id: 2, name: "Faiber", password: "abcdef" }
+];
 
 const form = document.getElementById("login-form");
-// const emailInput = document.getElementById("email");
-// const passwordInput = document.getElementById("password");
-// const errorMsg = document.getElementById("errorMsg");
 
-// document.getElementById("login-form").addEventListener("submit", (e) => {
-//     e.preventDefault()
-
-
-//     console.log("sore")
-
-// })
-
-document.getElementById("login-form").addEventListener("submit", (e) => {
+form.addEventListener("submit", (e) => {
     e.preventDefault();
 
-    // const email = emailInput.value.trim();
-    // const password = passwordInput.value.trim();
+    let formData = new FormData(e.target);
+    let data = {};
 
-    // if (email === "" || password === ""){
-    //     errorMsg.textContent = "Todos los campos son obligatorios";
-    //     return;
-    // }
+    formData.forEach((value, key) => {
+        data[key] = value;
+    });
 
-
-    let formData = new FormData(e.target)
-    let data = {}
-    formData.forEach((value,key) => {
-        data[key] =  value;
-    })
-    
-
-    //Buscar usuario
     const userFound = users.find(user =>
         user.name === data.name && user.password === data.password
     );
 
 
-
-    if(userFound) {
-        window.location.replace("habits.html")
-    } 
-    if(!userFound) {
+    if (userFound) {
+        localStorage.setItem("currentUser", JSON.stringify(userFound));
+        window.location.href = "habits.html";
+    } else {
         Swal.fire({
             title: "ACCESS DENIED ❌",
             text: "Reason: incorrect credentials",
@@ -62,4 +34,5 @@ document.getElementById("login-form").addEventListener("submit", (e) => {
         });
     }
 });
+
 
