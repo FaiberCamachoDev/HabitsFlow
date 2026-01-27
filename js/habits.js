@@ -32,19 +32,19 @@ habitForm.addEventListener("submit", e => {
     habitForm.reset();
 });
 
-function editHabit(id) {
-    const habit = habits.find(h => h.id === id);
-    const newTitle = prompt("Edit habit", habit.title);
-    if (newTitle) habit.title = newTitle;
-    saveHabits(currentUser.id, habits);
-    draw();
-}
+// function editHabit(id) {
+//     const habit = habits.find(h => h.id === id);
+//     const newTitle = prompt("Edit habit", habit.title);
+//     if (newTitle) habit.title = newTitle;
+//     saveHabits(currentUser.id, habits);
+//     draw();
+// }
 
-function deleteHabit(id) {
-    habits = habits.filter(h => h.id !== id);
-    saveHabits(currentUser.id, habits);
-    draw();
-}
+// function deleteHabit(id) {
+//     habits = habits.filter(h => h.id !== id);
+//     saveHabits(currentUser.id, habits);
+//     draw();
+// }
 
 function dragStart(e) {
     draggedHabitId = e.target.dataset.id;
